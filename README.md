@@ -1,10 +1,10 @@
 The Matty Kakes Makes static website repo using [Hugo](https://gohugo.io/) static website generator and forked [tailbliss](https://github.com/nusserstudios/tailbliss) theme.
 
 ## Prerequisite Software
-* [Go v1.25](https://go.dev/doc/install)
-* [NodeJS v24.12.0](https://nodejs.org/en/download)
-    * Recommend using a version manager like NVM, fnm, or Volta
-* [Hugo](https://gohugo.io/about/introduction/) [v0.152](https://gohugo.io/installation/)
+- [Go v1.27.1](https://go.dev/doc/install)
+- [Hugo Extended v0.167.0](https://gohugo.io/installation/)
+- [Bun v1.4.4](https://bun.sh/)
+- Recommended: Use [mise](https://mise.jdx.dev/) to automatically manage and install the exact tool versions defined in `mise.toml` (`mise install`).
 
 
 ## Development
@@ -13,29 +13,29 @@ The Matty Kakes Makes static website repo using [Hugo](https://gohugo.io/) stati
 
 ##### Setup & Installation
 ```bash
-# Install dependencies (automatically runs content setup)
-npm install
+# Install tool versions (if using mise)
+mise install
 
-# Manual content setup (if needed)
-npm run install
+# Install dependencies
+bun install
 ```
 
 ##### Development
 ```bash
 # Start development server with auto CSS rebuilding (RECOMMENDED)
-npm run dev:watch
+bun run dev:watch
 
 # Alternative: Traditional approach
-npm run dev
+bun run dev
 
 # Manual CSS rebuild (when not using dev:watch)
-npm run rebuild
+bun run rebuild
 ```
 
 ##### Production Build
 ```bash
 # Full production build
-npm run build
+bun run build
 ```
 
 ### Development Workflow Explained
@@ -44,7 +44,7 @@ TailBliss offers two development approaches - select the one that best fits your
 
 #### Recommended: Auto-Watch Mode
 ```bash
-npm run dev:watch
+bun run dev:watch
 ```
 This command:
 1. Starts CSS watcher (automatically rebuilds when Tailwind classes change)
@@ -54,7 +54,7 @@ This command:
 
 #### Traditional: Manual Mode
 ```bash
-npm run dev
+bun run dev
 ```
 This command:
 1. Builds CSS once in development mode
@@ -71,17 +71,17 @@ This command:
 
 #### When changing colors/CSS variables:
 - Edit `assets/css/main.css`
-- Run: `npm run rebuild`
+- Run: `bun run rebuild`
 - Hugo automatically detects the new CSS and reloads
 
 #### What Each Command Does
 
 | Command | Purpose | When to Use |
 |---------|---------|-------------|
-| `npm run dev:watch` | **Auto-watch development** (RECOMMENDED) | Best for active development - auto-rebuilds CSS |
-| `npm run dev` | Traditional development server | When you prefer manual control |
-| `npm run rebuild` | Rebuild CSS only | After changing colors/CSS variables (manual mode) |
-| `npm run build` | Production build | Deploying to production |
+| `bun run dev:watch` | **Auto-watch development** (RECOMMENDED) | Best for active development - auto-rebuilds CSS |
+| `bun run dev` | Traditional development server | When you prefer manual control |
+| `bun run rebuild` | Rebuild CSS only | After changing colors/CSS variables (manual mode) |
+| `bun run build` | Production build | Deploying to production |
 
 
 ## Legal

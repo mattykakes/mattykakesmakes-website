@@ -1,0 +1,63 @@
+aside.fixed {
+  max-height: calc(100vh - 10rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.toc-nav {
+  overflow-y: auto;
+  padding-right: 0.5rem;
+  scrollbar-width: thin;
+}
+
+/* Container Reset with your shorthand */
+.toc-nav #TableOfContents > ul {
+  padding: 0;
+  margin: 0 0 0 0.5rem; /* Shorthand: top, right, bottom, left */
+  list-style: none;
+}
+
+/* Vertical line for nested sections (H3, etc.) */
+.toc-nav #TableOfContents ul ul {
+  padding-left: 1rem;
+  margin: 0.25rem 0 0.25rem 0.5rem; /* Standardizing the margin shorthand */
+  border-left: 1px solid var(--color-zinc-400);
+  list-style: none;
+}
+
+.dark .toc-nav #TableOfContents ul ul {
+  border-left-color: var(--color-zinc-600);
+}
+
+.toc-nav a {
+  display: block;
+  padding: 0.2rem 0;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  color: var(--color-zinc-500);
+  border-left: 2px solid transparent;
+}
+
+.dark .toc-nav a { color: var(--color-zinc-400); }
+
+/* Scroll-Spy Active State - Preserving your specific "Push" logic */
+.toc-nav a.active {
+  color: var(--color-indigo-600);
+  font-weight: 700;
+  border-left-color: var(--color-indigo-600);
+  padding-left: 0.75rem;
+  /* Standardizing pull-back to align with the hierarchy line */
+  margin-left: -1.0625rem; 
+}
+
+.dark .toc-nav a.active {
+  color: var(--color-primary-500);
+  border-left-color: var(--color-primary-500);
+}
+
+.toc-nav a.active a:hover,
+.toc-nav a:hover { color: var(--color-indigo-500); }
+
+.dark .toc-nav a.active a:hover,
+.dark .toc-nav a:hover { color: var(--color-primary-400); }

@@ -4,42 +4,24 @@
   "description": "Hugo + TailwindCSS = Matty Kakes Makes",
   "main": "index.js",
   "devDependencies": {
-    "@tailwindcss/postcss": "4.3.3",
-    "@tailwindcss/vite": "4.3.3",
-    "concurrently": "10.0.5",
-    "tailwindcss": "4.3.3",
-    "vite": "7.3.6"
+    "@tailwindcss/cli": "4.3.3",
+    "tailwindcss": "4.3.3"
   },
   "scripts": {
-    "start": "npm run dev",
-    "dev": "npm run build:css:dev && hugo server --disableFastRender --noHTTPCache --disableBrowserError",
-    "dev:watch": "concurrently \"npm run css:watch\" \"npm run hugo:watch\"",
-    "css:watch": "vite build --mode development --watch",
+    "start": "bun run dev",
+    "dev": "bun run build:css:dev && hugo server --disableFastRender --noHTTPCache --disableBrowserError",
+    "dev:watch": "bun run --parallel css:watch:main css:watch:toc hugo:watch",
+    "css:watch:main": "bunx --bun tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css --watch=always",
+    "css:watch:toc": "bunx --bun tailwindcss -i ./assets/css/toc.css -o ./assets/css/compiled/toc.css --watch=always",
     "hugo:watch": "hugo server --disableFastRender --noHTTPCache --disableBrowserError",
-    "build:css": "vite build --mode production",
-    "build:css:dev": "vite build --mode development --no-watch",
-    "build": "npm run build:css && hugo --minify --gc --cleanDestinationDir",
-    "rebuild": "npm run build:css",
-    "test": "hugo",
-    "optimize": "npm run build && echo 'Build optimized for production'"
+    "build:css": "bunx --bun tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css --minify && bunx --bun tailwindcss -i ./assets/css/toc.css -o ./assets/css/compiled/toc.css --minify",
+    "build:css:dev": "bunx --bun tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css && bunx --bun tailwindcss -i ./assets/css/toc.css -o ./assets/css/compiled/toc.css",
+    "build": "bun run build:css && hugo --minify --gc --cleanDestinationDir"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mattykakesmakes/mattykakesmakes.git"
   },
-  "keywords": [
-    "hugo",
-    "tailwind",
-    "tailwindcsgits",
-    "minimal",
-    "responsive",
-    "light mode",
-    "dark mode",
-    "hugo blog",
-    "matty kakes makes",
-    "categories",
-    "tags"
-  ],
   "author": "Matthew Miller",
   "license": "Apache-2.0",
   "bugs": {
