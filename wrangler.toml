@@ -4,7 +4,13 @@ pages_build_output_dir = "public"
 compatibility_date = "2026-10-05"
 
 [vars]
+GO_VERSION="1.27.1"
 HUGO_ENV = "staging"
+HUGO_VERSION="0.167.0"
+BUN_VERSION="1.4.4"
 
 [env.production.vars]
-HUGO_ENV = "production"
+GO_VERSION="1.27.1"
+HUGO_ENV="production"
+HUGO_VERSION="0.167.0"
+BUN_VERSION="1.4.4"
