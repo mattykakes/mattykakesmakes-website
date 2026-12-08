@@ -6,7 +6,7 @@
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://i.ytimg.com https://img.youtube.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.youtube-nocookie.com; frame-src 'self' https://www.youtube-nocookie.com;  
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https://i.ytimg.com https://img.youtube.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.youtube-nocookie.com; frame-src 'self' https://www.youtube-nocookie.com;
   Cross-Origin-Opener-Policy: same-origin
 
 # =====================================================
@@ -18,56 +18,76 @@
 /js/*
   Cache-Control: public, max-age=31536000, immutable
 
-/images/*
-  Cache-Control: public, max-age=31536000, immutable
-
-/favicon/*
-  Cache-Control: public, max-age=31536000, immutable
-
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
-# Catch-all for image formats (Cloudflare does not support *.ext patterns)
-/**/*.webp
+/*.woff2
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
-/**/*.svg
-  Cache-Control: public, max-age=31536000, immutable
+# =====================================================
+# UN-FINGERPRINTED MEDIA – 1d browser, 30d CDN edge
+# =====================================================
+/images/*
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
 
-/**/*.png
-  Cache-Control: public, max-age=31536000, immutable
+/favicon/*
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
 
-/**/*.jpg
-  Cache-Control: public, max-age=31536000, immutable
+# Catch-all for image formats (single * matches across subdirectories; detach to avoid duplicates)
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
 
-/**/*.ico
-  Cache-Control: public, max-age=31536000, immutable
+/*.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
 
+/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
+
+/*.jpg
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
+
+/*.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
+
+/*.mp4
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
+
+/*.webm
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
 
 # =====================================================
 # HTML CONTENT – short browser cache, longer CDN cache
 # =====================================================
-/**/*.html
-  Cache-Control: public, max-age=3600, s-maxage=43200, stale-while-revalidate=86400
+/*.html
+  Cache-Control: public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400
 
 /
-  Cache-Control: public, max-age=3600, s-maxage=43200, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400
 
 # optional: for directory URLs without .html
 /*/
-  Cache-Control: public, max-age=3600, s-maxage=43200, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400
 
 # =====================================================
 # FEEDS – optional extended caching
 # =====================================================
 /sitemap.xml
-  Cache-Control: public, max-age=3600, s-maxage=43200, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400
 
 /index.xml
-  Cache-Control: public, max-age=3600, s-maxage=43200, stale-while-revalidate=86400
+  Cache-Control: public, max-age=3600, s-maxage=604800, stale-while-revalidate=86400
 
 # =====================================================
 # FALLBACK – catch-all for other static non-HTML files
 # =====================================================
-/*.(json|xml|txt|csv|pdf|mp3|mp4|webm|wav|woff2|ttf|eot|zip|tar.gz|manifest.json)
-  Cache-Control: public, max-age=31536000, immutable
+/*.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, s-maxage=2592000, stale-while-revalidate=86400
