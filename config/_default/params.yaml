@@ -35,7 +35,7 @@ social_media:
     url: 'https://www.printables.com/@mattykakes_3056026'
   bluesky:
     enabled: true
-    url: 'https://bsky.app/profile/mattykakesmakes.com'
+    url: 'https://bsky.app/profile/mattykakes.com'
   facebook:
     enabled: false
     url: ''
@@ -49,7 +49,7 @@ social_media:
 social_franchising:
   buy_me_a_coffee:
     enabled: true
-    url: 'https://buymeacoffee.com/mattykakesmakes'
+    url: 'https://buymeacoffee.com/mattykakes'
     data_slug: 'mattykakesmakes'
 
 # Index / Home Defaults
