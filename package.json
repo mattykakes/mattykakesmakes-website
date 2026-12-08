@@ -20,14 +20,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mattykakesmakes/mattykakesmakes.git"
+    "url": "git+https://github.com/mattykakes/mattykakesmakes-website.git"
   },
   "author": "Matthew Miller",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/mattykakesmakes/mattykakesmakes/issues"
+    "url": "https://github.com/mattykakes/mattykakesmakes-website/issues"
   },
-  "homepage": "https://github.com/mattykakesmakes/mattykakesmakes",
+  "homepage": "https://github.com/mattykakes/mattykakesmakes-website",
   "dependencies": {
     "lozad": "~1.16.0"
   }

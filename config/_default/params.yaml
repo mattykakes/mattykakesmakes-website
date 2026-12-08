@@ -50,7 +50,7 @@ social_franchising:
   buy_me_a_coffee:
     enabled: true
     url: 'https://buymeacoffee.com/mattykakes'
-    data_slug: 'mattykakesmakes'
+    data_slug: 'mattykakes'
 
 # Index / Home Defaults
 author: Matthew Miller
@@ -59,10 +59,10 @@ description: "Home"
 copyright_year: "2025"
 
 welcome:
-  heading: "Hi, I'm Matt..."
-  subheading: "...and this is Matty Kakes Makes!"
-  Subheading_short: "...and this is"
-  description: "The digital garage where code meets chaos, CAD meets caffeine, and half-baked ideas somehow turn into working(ish) projects."
+  heading: "Hi, I'm Matt."
+  subheading: "projects • thoughts • things I make"
+  Subheading_short: "...and this is"  # Leads into: MATTY KAKES
+  description: "Welcome to my digital workshop. Here's where code, CAD, caffeine, and curiosity turn half-baked ideas into working projects."
 
 p1:
   heading: "What you'll find here..."

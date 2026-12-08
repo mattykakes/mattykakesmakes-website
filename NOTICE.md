@@ -67,7 +67,7 @@ Individual articles, tutorials, or media files may be explicitly designated as l
 
 ## 4. Trademarks
 
-“**Matty Kakes Makes**” and its associated logos are **trademarks of Matthew Miller**.  
+“**Matty Kakes** / **Matty Kakes Makes**” and its associated logos are **trademarks of Matthew Miller**.  
 Use of these marks without permission is strictly prohibited.
 
 ---
