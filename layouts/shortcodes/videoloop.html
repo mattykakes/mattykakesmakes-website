@@ -13,6 +13,21 @@ Note: Files must be located in the /assets/ directory.
     {{ $optimizedPoster = .Process "webp q10 hint=photo" | fingerprint }}
 {{ end }}
 
+{{ if not (.Page.Store.Get "hasLazyVideoCSS") }}
+  {{ .Page.Store.Set "hasLazyVideoCSS" true }}
+  <style>
+    .lazy-video::-webkit-media-controls,
+    .lazy-video::-webkit-media-controls-enclosure,
+    .lazy-video::-webkit-media-controls-panel,
+    .lazy-video::-webkit-media-controls-start-playback-button {
+      display: none !important;
+      -webkit-appearance: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+{{ end }}
+
 {{/* This wrapper crops the blur bleed */}}
 <div class="video-wrapper" style="overflow: hidden; width: 100%; height: auto;">
   <video 
@@ -22,8 +37,11 @@ Note: Files must be located in the /assets/ directory.
     loop
     muted
     playsinline
+    disablePictureInPicture
+    disableRemotePlayback
+    tabindex="-1"
     preload="none"       {{/* Extra hint to browsers: "Don't touch this file yet" */}}
-    style="width: 100%; filter: blur(15px) brightness(0.9); transition: filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);"
+    style="width: 100%; pointer-events: none; filter: blur(15px) brightness(0.9); transition: filter 0.6s cubic-bezier(0.4, 0, 0.2, 1);"
   >
     {{/* Note: Lozad automatically looks for data-src on child <source> tags */}}
     {{ with resources.Get $mp4Path }}
