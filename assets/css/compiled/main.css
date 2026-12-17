@@ -435,6 +435,9 @@
   .aspect-\[16\/9\] {
     aspect-ratio: 16/9;
   }
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
   .h-1 {
     height: var(--spacing);
   }
@@ -683,6 +686,9 @@
   }
   .object-cover {
     object-fit: cover;
+  }
+  .object-top {
+    object-position: top;
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);
@@ -1347,8 +1353,8 @@
     .lg\:flex-row {
       flex-direction: row;
     }
-    .lg\:items-start {
-      align-items: flex-start;
+    .lg\:items-center {
+      align-items: center;
     }
     .lg\:gap-12 {
       gap: calc(var(--spacing) * 12);
@@ -1374,11 +1380,11 @@
     .lg\:py-20 {
       padding-block: calc(var(--spacing) * 20);
     }
+    .lg\:pt-0 {
+      padding-top: 0px;
+    }
     .lg\:pt-12 {
       padding-top: calc(var(--spacing) * 12);
-    }
-    .lg\:pt-20 {
-      padding-top: calc(var(--spacing) * 20);
     }
     .lg\:pl-12 {
       padding-left: calc(var(--spacing) * 12);

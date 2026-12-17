@@ -14,9 +14,11 @@
                 </h1>
 
                 <!-- Split subheading version -->
-                <h2 class="pb-2 text-3xl font-light text-gray-800 dark:text-gray-300 md:text-4xl">
-                    {{ .Site.Params.Welcome.Subheading_Short }}
-                </h2>
+                {{ with .Site.Params.Welcome.Subheading_Short }}
+                    <h2 class="pb-2 text-3xl font-light text-gray-800 dark:text-gray-300 md:text-4xl">
+                        {{ . }}
+                    </h2>
+                {{ end }}
 
                 <!-- Centered logo with responsive scaling -->
                 <div class="flex justify-center">

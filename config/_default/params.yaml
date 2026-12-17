@@ -61,8 +61,8 @@ copyright_year: "2025"
 welcome:
   heading: "Hi, I'm Matt."
   subheading: "projects • thoughts • things I make"
-  Subheading_short: "...and this is"  # Leads into: MATTY KAKES
-  description: "Welcome to my digital workshop. Here's where code, CAD, caffeine, and curiosity turn half-baked ideas into working projects."
+  Subheading_short: ""
+  description: "Welcome to my digital workshop; where code, CAD, caffeine, and curiosity turn half-baked ideas into working projects."
 
 p1:
   heading: "What you'll find here..."
@@ -70,10 +70,9 @@ p1:
   image_quality: 78
   image_width: 600
   content:
-    - text: "Building things is my primary creative outlet. It’s a way to think laterally about solving problems — sometimes by creating something highly functional, and other times, something delightfully absurd. Every build is an opportunity to experiment, learn, and translate an idea into a tangible result."
-    - text: "Engineering Projects - From software to hardware, this is where code, circuits, and machines collide. Expect projects that range from practical tools to strange experiments that maybe shouldn’t work… but somehow do."
-    - text: "Technical Blogs - Deep dives, lessons learned, and professional opinions. These posts are equal parts documentation, storytelling, and lessons learn from both personal and professional experiences."
-    - text: "Creative Builds - This is where ideas take a playful detour. Some projects are practical, others are purely for fun, and a few land somewhere in between."
+    - text: "Building on my own terms is my primary creative outlet: a space to think laterally, solve problems, and turn ideas into something tangible. Sometimes that means a highly functional tool; other times, something delightfully absurd. Sharing the work is what gives it purpose."
+    - text: "Here you'll find a mix of digital and physical projects, from practical tools to playful detours and over-engineered solutions to weird problems. Alongside the projects, I write technical deep dives, documentation, and lessons learned from both personal designs and professional engineering."
+    - text: "I try to capture the whole process, not just the finished result: the design trade-offs, the dead ends, and the reasoning behind why something was built the way it was. Whether you're looking for a technical reference, an idea for your own workbench, or just curious to see what I'm tinkering with next, you're in the right place."
 
 p2:
   heading: Why "Matty Kakes"?
