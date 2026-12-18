@@ -4,12 +4,12 @@
   "description": "Hugo + TailwindCSS = Matty Kakes Makes",
   "main": "index.js",
   "devDependencies": {
-    "@tailwindcss/cli": "4.3.3",
-    "tailwindcss": "4.3.3"
+    "@tailwindcss/cli": "4.3.5",
+    "tailwindcss": "4.3.5"
   },
   "scripts": {
     "start": "bun run dev",
-    "dev": "bun run build:css:dev && hugo server --disableFastRender --noHTTPCache --disableBrowserError",
+    "dev": "bun run build:css:dev && bun run dev:watch",
     "dev:watch": "bun run --parallel css:watch:main css:watch:toc hugo:watch",
     "css:watch:main": "bunx --bun tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css --watch=always",
     "css:watch:toc": "bunx --bun tailwindcss -i ./assets/css/toc.css -o ./assets/css/compiled/toc.css --watch=always",

@@ -37,47 +37,21 @@
     }
 </script>
 
-{{/* Use Vite-generated CSS files with cache busting hashes */}}
-{{ $cssFiles := readDir "static/css" }}
-{{ $mainCSS := "" }}
-{{ range $cssFiles }}
-  {{ if strings.Contains .Name "main." }}
-    {{ if strings.HasSuffix .Name ".css" }}
-      {{ $mainCSS = .Name }}
-    {{ end }}
-  {{ end }}
-{{ end }}
-
-{{ if $mainCSS }}
-  <link rel="stylesheet" href="/css/{{ $mainCSS }}">
-{{ else }}
-  <!-- Fallback to native Hugo processing if Vite file not found -->
-  {{ $styles := resources.Get "css/main.css" }}
+{{/* Compiled Tailwind v4 main stylesheet */}}
+{{ with resources.Get "css/compiled/main.css" }}
+  {{ $styles := . }}
   {{ if hugo.IsProduction }}
     {{ $styles = $styles | minify | fingerprint }}
   {{ else }}
     {{ $styles = $styles | fingerprint }}
   {{ end }}
-  
   <link rel="stylesheet" href="{{ $styles.RelPermalink }}">
 {{ end }}
 
 {{ if .IsPage }}
-  {{/* Determine if TOC file exists in Vite manifest or falling back to Hugo */}}
-  {{ $tocCSS := "" }}
-  {{ range $cssFiles }}
-    {{ if strings.Contains .Name "toc." }}
-      {{ if strings.HasSuffix .Name ".css" }}
-        {{ $tocCSS = .Name }}
-      {{ end }}
-    {{ end }}
-  {{ end }}
-  
-  {{ if $tocCSS }}
-    <link rel="stylesheet" href="/css/{{ $tocCSS }}">
-  {{ else }}
-    {{/* Fallback to native Hugo processing */}}
-    {{ $styles := resources.Get "css/toc.css" }}
+  {{/* Compiled Tailwind v4 TOC stylesheet */}}
+  {{ with resources.Get "css/compiled/toc.css" }}
+    {{ $styles := . }}
     {{ if hugo.IsProduction }}
       {{ $styles = $styles | minify | fingerprint }}
     {{ else }}
