@@ -309,6 +309,12 @@
   .left-1\/2 {
     left: calc(1 / 2 * 100%);
   }
+  .z-0 {
+    z-index: 0;
+  }
+  .z-10 {
+    z-index: 10;
+  }
   .z-30 {
     z-index: 30;
   }
@@ -434,9 +440,6 @@
   }
   .aspect-\[16\/9\] {
     aspect-ratio: 16/9;
-  }
-  .aspect-square {
-    aspect-ratio: 1 / 1;
   }
   .h-1 {
     height: var(--spacing);
@@ -686,9 +689,6 @@
   }
   .object-cover {
     object-fit: cover;
-  }
-  .object-top {
-    object-position: top;
   }
   .p-2 {
     padding: calc(var(--spacing) * 2);
@@ -1004,6 +1004,10 @@
   .content {
     --tw-content: var(--content);
     content: var(--tw-content);
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
   }
   @media (hover: hover) {
     .group-hover\:bg-gray-900:is(:where(.group):hover *) {
@@ -1353,8 +1357,8 @@
     .lg\:flex-row {
       flex-direction: row;
     }
-    .lg\:items-center {
-      align-items: center;
+    .lg\:items-start {
+      align-items: flex-start;
     }
     .lg\:gap-12 {
       gap: calc(var(--spacing) * 12);
@@ -1380,11 +1384,11 @@
     .lg\:py-20 {
       padding-block: calc(var(--spacing) * 20);
     }
-    .lg\:pt-0 {
-      padding-top: 0px;
-    }
     .lg\:pt-12 {
       padding-top: calc(var(--spacing) * 12);
+    }
+    .lg\:pt-20 {
+      padding-top: calc(var(--spacing) * 20);
     }
     .lg\:pl-12 {
       padding-left: calc(var(--spacing) * 12);

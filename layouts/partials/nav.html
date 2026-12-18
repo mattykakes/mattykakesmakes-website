@@ -1,6 +1,14 @@
 <!-- ====== NAVBAR CONTAINER ====== -->
-<div class="top-0 z-50 w-full text-gray-200 bg-gray-900 border-2 border-gray-900 md:sticky border-b-stone-200/10">
-    <div class="flex flex-col px-4 mx-auto max-w-full md:items-center md:justify-between md:flex-row md:px-6 lg:px-8">
+<div class="relative top-0 z-50 w-full text-gray-200 bg-gray-900 border-2 border-gray-900 md:sticky border-b-stone-200/10">
+
+    {{ partialCached "nav-banner.html" (dict
+        "src" "global/mkm_broken_cake_1.png"
+        "yPos" "35%"
+        "opacity" "0.45"
+        "quality" 68
+    ) }}
+
+    <div class="relative z-10 flex flex-col px-4 mx-auto max-w-full md:items-center md:justify-between md:flex-row md:px-6 lg:px-8">
         
         <!-- ====== LOGO + MOBILE TOGGLE ====== -->
         <div class="flex flex-row items-center justify-between p-4">

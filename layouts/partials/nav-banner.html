@@ -1,0 +1,38 @@
+{{- /*
+  Partial: nav-banner.html
+  Params:
+    - src     (string)  : path under assets/images/ (e.g., "pages/mkm_broken_cake_1.png")
+    - quality (integer) : optional, default 75
+    - yPos    (string)  : optional, vertical crop focus (e.g., "20%", "35%", "center", "top")
+    - opacity (string)  : optional, default "0.5" (helps keep logo text readable)
+*/ -}}
+
+{{- with resources.Get (printf "images/%s" .src) -}}
+  {{- $quality := $.quality | default 75 -}}
+  {{- $yPos    := $.yPos    | default "50%" -}}
+  {{- $opacity := $.opacity | default "0.5" -}}
+
+  {{- $webp := .Resize (printf "800x q%v webp" $quality) | fingerprint -}}
+  {{- $jpg  := .Resize (printf "800x q%v jpg"  $quality) | fingerprint -}}
+  {{- $cls  := printf "nav-banner-%s" ($webp.Data.Integrity | anchorize) -}}
+
+  <style>
+    .{{ $cls }} {
+      object-position: 50% {{ $yPos | safeCSS }};
+      opacity: {{ $opacity | safeCSS }};
+      -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 75%);
+      mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 75%);
+    }
+  </style>
+
+  <picture class="pointer-events-none select-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <source type="image/webp" srcset="{{ $webp.RelPermalink }}" />
+    <img
+      src="{{ $jpg.RelPermalink }}"
+      alt=""
+      class="w-full h-full object-cover {{ $cls }}"
+      loading="eager"
+      decoding="async"
+    />
+  </picture>
+{{- end -}}
