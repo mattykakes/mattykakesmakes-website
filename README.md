@@ -1,7 +1,6 @@
 The Matty Kakes Makes static website repo using [Hugo](https://gohugo.io/) static website generator and forked [tailbliss](https://github.com/nusserstudios/tailbliss) theme.
 
 ## Prerequisite Software
-- [Go v1.27.1](https://go.dev/doc/install)
 - [Hugo Extended v0.167.0](https://gohugo.io/installation/)
 - [Bun v1.4.4](https://bun.sh/)
 - Recommended: Use [mise](https://mise.jdx.dev/) to automatically manage and install the exact tool versions defined in `mise.toml` (`mise install`).

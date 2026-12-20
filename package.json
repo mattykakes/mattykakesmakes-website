@@ -5,7 +5,8 @@
   "main": "index.js",
   "devDependencies": {
     "@tailwindcss/cli": "4.3.5",
-    "tailwindcss": "4.3.5"
+    "tailwindcss": "4.3.5",
+    "wrangler": "^4.176.0"
   },
   "scripts": {
     "start": "bun run dev",
@@ -16,7 +17,9 @@
     "hugo:watch": "hugo server --disableFastRender --noHTTPCache --disableBrowserError",
     "build:css": "bunx --bun tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css --minify && bunx --bun tailwindcss -i ./assets/css/toc.css -o ./assets/css/compiled/toc.css --minify",
     "build:css:dev": "bunx --bun tailwindcss -i ./assets/css/main.css -o ./assets/css/compiled/main.css && bunx --bun tailwindcss -i ./assets/css/toc.css -o ./assets/css/compiled/toc.css",
-    "build": "bun run build:css && hugo --minify --gc --cleanDestinationDir"
+    "build": "bun run build:css && hugo --minify --gc --cleanDestinationDir",
+    "preview": "bun run build && wrangler dev",
+    "deploy": "bun run build && wrangler deploy"
   },
   "repository": {
     "type": "git",
